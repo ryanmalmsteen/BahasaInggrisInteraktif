@@ -704,24 +704,63 @@
         osc.stop(startTime + duration);
     }
 
+    var activeMemeAudio = null;
+
+    function stopMemeAudio() {
+        if (activeMemeAudio) {
+            activeMemeAudio.pause();
+            activeMemeAudio.currentTime = 0;
+            activeMemeAudio = null;
+        }
+    }
+
+    function playMemeFile(filename, fallbackFn) {
+        if (!soundEnabled) return;
+        stopMemeAudio();
+        try {
+            var audio = new Audio(filename);
+            audio.volume = 1.0;
+            activeMemeAudio = audio;
+            var p = audio.play();
+            if (p && typeof p.catch === "function") {
+                p.catch(function() {
+                    if (fallbackFn) fallbackFn();
+                });
+            }
+        } catch (err) {
+            if (fallbackFn) fallbackFn();
+        }
+    }
+
     function playSFX(kind) {
         if (!soundEnabled) return;
         var ctx = getAudioCtx();
-        if (!ctx) return;
-        var now = ctx.currentTime;
+        var now = ctx ? ctx.currentTime : 0;
         if (kind === "click") {
-            playTone(520, "sine", now, 0.06, 0.08);
+            if (ctx) playTone(520, "sine", now, 0.06, 0.08);
         } else if (kind === "correct") {
-            playTone(587.33, "triangle", now, 0.12, 0.16);       // D5
-            playTone(880.00, "triangle", now + 0.1, 0.25, 0.18); // A5
+            if (ctx) {
+                playTone(587.33, "triangle", now, 0.12, 0.16);       // D5
+                playTone(880.00, "triangle", now + 0.1, 0.25, 0.18); // A5
+            }
         } else if (kind === "wrong") {
-            playTone(220, "sawtooth", now, 0.16, 0.10);
-            playTone(185, "sawtooth", now + 0.14, 0.22, 0.10);
+            playMemeFile("yntkts.mp3", function() {
+                if (ctx) {
+                    var t = ctx.currentTime;
+                    playTone(220, "sawtooth", t, 0.16, 0.10);
+                    playTone(185, "sawtooth", t + 0.14, 0.22, 0.10);
+                }
+            });
         } else if (kind === "fanfare") {
-            playTone(523.25, "triangle", now, 0.12, 0.16);        // C5
-            playTone(659.25, "triangle", now + 0.12, 0.12, 0.16); // E5
-            playTone(783.99, "triangle", now + 0.24, 0.12, 0.16); // G5
-            playTone(1046.50, "triangle", now + 0.36, 0.40, 0.20);// C6
+            playMemeFile("hidupjokowi.mp3", function() {
+                if (ctx) {
+                    var t = ctx.currentTime;
+                    playTone(523.25, "triangle", t, 0.12, 0.16);        // C5
+                    playTone(659.25, "triangle", t + 0.12, 0.12, 0.16); // E5
+                    playTone(783.99, "triangle", t + 0.24, 0.12, 0.16); // G5
+                    playTone(1046.50, "triangle", t + 0.36, 0.40, 0.20);// C6
+                }
+            });
         }
     }
 
@@ -758,6 +797,7 @@
         } else {
             btn.innerText = "🔇 Suara: OFF";
             btn.className = "sound-toggle-btn muted";
+            stopMemeAudio();
             if ("speechSynthesis" in window) {
                 window.speechSynthesis.cancel();
             }
@@ -1047,7 +1087,7 @@
             } else {
                 startEssay();
             }
-        }, 1250);
+        }, selectedIndex === qObj.answer ? 1250 : 2800);
     }
 
     function startEssay() {
@@ -1123,7 +1163,6 @@
             feedback.innerText = "Belum tepat! Jawaban benar: " + eObj.answers[0];
             feedback.style.color = "#ff4757";
             playSFX("wrong");
-            playSFX("wrong");
         }
 
         setTimeout(function() {
@@ -1133,7 +1172,7 @@
             } else {
                 showResult();
             }
-        }, 1800);
+        }, isCorrect ? 1500 : 2800);
     }
 
     function showResult() {
@@ -1203,6 +1242,7 @@
             checkEssayAnswer();
         } else if (action === "home") {
             playSFX("click");
+            stopMemeAudio();
             if ("speechSynthesis" in window) window.speechSynthesis.cancel();
             goHome();
         }
