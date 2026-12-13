@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun English Game Hub - Affan 🌟</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 14px;
+        }
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 22px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+            padding: 20px 16px;
+            text-align: center;
+        }
+        h1 {
+            color: #ff6b6b;
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        p.subtitle {
+            color: #636e72;
+            font-size: 13.5px;
+            margin-bottom: 16px;
+        }
+        .section-label {
+            text-align: left;
+            font-size: 12.5px;
+            font-weight: bold;
+            color: #636e72;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 12px 0 8px 2px;
+        }
+        .topic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .topic-card-btn {
+            background: #f8f9fa;
+            border: 2px solid #dfe6e9;
+            border-radius: 14px;
+            padding: 12px 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.12s, border-color 0.12s;
+            touch-action: manipulation;
+        }
+        .topic-card-btn:active {
+            transform: scale(0.98);
+        }
+        .topic-card-btn.puzzle-featured {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe8e8 100%);
+            border-color: #ff9f43;
+        }
+        .topic-card-btn.affan-card {
+            background: #f0fdfa;
+            border-color: #81ecec;
+        }
+        .topic-card-title {
+            font-size: 14.5px;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 3px;
+        }
+        .topic-card-sub {
+            font-size: 11.5px;
+            color: #636e72;
+            line-height: 1.3;
+        }
+
+        /* Step indicator */
+        .step-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 14px;
+        }
+        .step-pill {
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 9px;
+            border-radius: 12px;
+            background: #f1f2f6;
+            color: #a4b0be;
+        }
+        .step-pill.active {
+            background: #ff6b6b;
+            color: #ffffff;
+        }
+
+        /* Material box */
+        .material-box {
+            background: #fff9e6;
+            border: 2px solid #ffeaa7;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: left;
+            margin-bottom: 16px;
+        }
+        .material-box h3 {
+            color: #d35400;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+        .material-summary {
+            font-size: 13px;
+            color: #2d3436;
+            line-height: 1.5;
+            margin-bottom: 10px;
+            white-space: pre-line;
+        }
+        .vocab-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .vocab-list li {
+            background: #ffffff;
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            color: #2f3542;
+            border-left: 4px solid #4ecdc4;
+            font-weight: 500;
+        }
+
+        /* Word Bank */
+        .word-bank {
+            background: #eef2ff;
+            border: 1.5px dashed #6c5ce7;
+            border-radius: 12px;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            font-size: 12.5px;
+            color: #2d3436;
+        }
+        .word-bank-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        .wb-chip {
+            background: #ffffff;
+            border: 1px solid #a29bfe;
+            color: #4834d4;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        /* Side-by-Side Picture + Fill-in-the-Blank Layout */
+        .scene-split-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        @media (min-width: 500px) {
+            .scene-split-layout {
+                flex-direction: row;
+                align-items: center;
+            }
+            .scene-left {
+                flex: 1.15;
+            }
+            .scene-right {
+                flex: 1;
+            }
+        }
+        .scene-box {
+            background: #fffdf9;
+            border: 2px dashed #ff9f43;
+            border-radius: 14px;
+            padding: 8px;
+        }
+        .side-input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8f9fa;
+            border: 1.5px solid #dfe6e9;
+            border-radius: 12px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+        }
+        .side-input-row.row-correct {
+            border-color: #2ed573;
+            background: #eafaf1;
+        }
+        .side-input-row.row-wrong {
+            border-color: #ff4757;
+            background: #fdedec;
+        }
+        .side-pic-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid #dfe6e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        .side-label-badge {
+            background: #ffeaa7;
+            color: #d35400;
+            font-weight: bold;
+            font-size: 12.5px;
+            padding: 6px 9px;
+            border-radius: 8px;
+            min-width: 52px;
+        }
+        .side-field-wrap {
+            flex: 1;
+            text-align: left;
+        }
+        .side-clue {
+            font-size: 11.5px;
+            color: #636e72;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+        .side-text-input {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 14.5px;
+            border: 1.5px solid #ced6e0;
+            border-radius: 8px;
+            outline: none;
+        }
+        .side-text-input:focus {
+            border-color: #6c5ce7;
+        }
+        .side-ans-note {
+            font-size: 11.5px;
+            font-weight: bold;
+            margin-top: 3px;
+        }
+
+        /* Buttons */
+        .primary-btn {
+            width: 100%;
+            background-color: #6c5ce7;
+            color: #ffffff;
+            border: none;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #4834d4;
+            touch-action: manipulation;
+        }
+        .primary-btn:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+        .green-btn {
+            background-color: #2ed573;
+            box-shadow: 0 3px 0 #218c74;
+        }
+        .nav-btn {
+            margin-top: 14px;
+            background-color: #a4b0be;
+            color: #ffffff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 12.5px;
+        }
+
+        /* Quiz & Essay */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #eeeeee;
+        }
+        .badge {
+            background: #ffeaa7;
+            color: #d35400;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12.5px;
+        }
+        .question-text {
+            font-size: 16.5px;
+            color: #2d3436;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .option-btn {
+            background-color: #f1f2f6;
+            color: #2f3542;
+            border: 2px solid #dfe4ea;
+            padding: 12px;
+            font-size: 15.5px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .option-btn.correct {
+            background-color: #2ed573 !important;
+            color: #ffffff !important;
+            border-color: #2ed573 !important;
+        }
+        .option-btn.wrong {
+            background-color: #ff4757 !important;
+            color: #ffffff !important;
+            border-color: #ff4757 !important;
+        }
+        .hint-box {
+            font-size: 12.5px;
+            color: #636e72;
+            background: #f1f2f6;
+            padding: 5px 12px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .essay-input {
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            border: 2px solid #dfe4ea;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            text-align: center;
+            outline: none;
+        }
+        .feedback {
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            min-height: 22px;
+        }
+        .score-circle {
+            width: 110px;
+            height: 110px;
+            background: #ff9f43;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 14px auto;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .score-circle span {
+            font-size: 11px;
+            font-weight: normal;
+        }
+        .score-breakdown {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app-root">
+    <!-- 1. HOME MENU SCREEN -->
+    <div id="menu-screen">
+        <h1>🌟 Fun English Game Hub 🌟</h1>
+        <p class="subtitle">Pilih materi yang ingin dimainkan (Materi + Gambar & Isian Samping + PG + Essay)</p>
+
+        <div class="section-label">🧩 Puzzle Gambar & Isian</div>
+        <div class="topic-grid">
+            <button type="button" class="topic-card-btn puzzle-featured" data-action="select-topic" data-topic="birthday_puzzle">
+                <div class="topic-card-title">🎂 Birthday Party Puzzle (Gambar + Isian 1–6)</div>
+                <div class="topic-card-sub">Ilustrasi pesta ulang tahun dengan nomor petunjuk + kotak isian di sampingnya</div>
+            </button>
+        </div>
+
+        <div class="section-label">📚 Materi Sekolah Affan</div>
+        <div class="topic-grid" id="affan-grid"></div>
+
+        <div class="section-label">🌈 Materi Tambahan</div>
+        <div class="topic-grid" id="extra-grid"></div>
+    </div>
+
+    <!-- 2. MATERIAL SCREEN -->
+    <div id="material-screen" class="hidden">
+        <div class="step-bar">
+            <span class="step-pill active">1. Materi</span>
+            <span class="step-pill">2. Gambar & Isian</span>
+            <span class="step-pill">3. PG</span>
+            <span class="step-pill">4. Essay</span>
+        </div>
+        <h1 id="mat-title">Topic</h1>
+        <p class="subtitle">Baca ringkasan kosakata dulu sebelum mulai game!</p>
+        <div class="material-box">
+            <h3>📖 Kosakata & Pola Kalimat:</h3>
+            <p class="material-summary" id="mat-summary"></p>
+            <ul class="vocab-list" id="mat-vocab"></ul>
+        </div>
+        <button type="button" class="primary-btn" data-action="start-pic-fill">Mulai Game Gambar & Isian ➡️</button>
+        <button type="button" class="nav-btn" data-action="home">🏠 Pilih Materi Lain</button>
+    </div>
+
+    <!-- 3. PICTURE + SIDE FILL-IN-THE-BLANK SCREEN -->
+    <div id="pic-fill-screen" class="hidden">
+        <div class="step-bar">
+            <span class="step-pill">1. Materi</span>
+            <span class="step-pill active">2. Gambar & Isian</span>
+            <span class="step-pill">3. PG</span>
+            <span class="step-pill">4. Essay</span>
+        </div>
+        <div class="quiz-header">
+            <span class="badge" id="pf-topic-title">Topic</span>
+            <span class="badge">🖼️ Gambar + Isian</span>
+        </div>
+        <p class="subtitle" id="pf-instruction" style="margin-bottom:10px;"></p>
+
+        <div class="word-bank">
+            <b>💡 Pilihan Kata (Word Bank):</b>
+            <div class="word-bank-chips" id="pf-word-bank"></div>
+        </div>
+
+        <div id="pf-workspace"></div>
+
+        <div class="feedback" id="pf-feedback"></div>
+        <button type="button" id="pf-check-btn" class="primary-btn green-btn" data-action="check-pic-fill">Periksa Semua Isian ✅</button>
+        <button type="button" id="pf-next-btn" class="primary-btn hidden" data-action="start-mc">Lanjut ke Pilihan Ganda ➡️</button>
+        <button type="button" class="nav-btn" data-action="home">🏠 Pilih Materi Lain</button>
+    </div>
+
+    <!-- 4. MULTIPLE CHOICE SCREEN -->
+    <div id="mc-screen" class="hidden">
+        <div class="step-bar">
+            <span class="step-pill">1. Materi</span>
+            <span class="step-pill">2. Gambar & Isian</span>
+            <span class="step-pill active">3. PG</span>
+            <span class="step-pill">4. Essay</span>
+        </div>
+        <div class="quiz-header">
+            <span class="badge" id="mc-topic-title">Topic</span>
+            <span class="badge" id="mc-progress">PG: 1 / 7</span>
+        </div>
+        <div id="mc-mini-scene"></div>
+        <div class="question-text" id="mc-question">Question</div>
+        <div class="options-list" id="mc-options"></div>
+        <div class="feedback" id="mc-feedback"></div>
+        <button type="button" class="nav-btn" data-action="home">🏠 Pilih Materi Lain</button>
+    </div>
+
+    <!-- 5. ESSAY SCREEN -->
+    <div id="essay-screen" class="hidden">
+        <div class="step-bar">
+            <span class="step-pill">1. Materi</span>
+            <span class="step-pill">2. Gambar & Isian</span>
+            <span class="step-pill">3. PG</span>
+            <span class="step-pill active">4. Essay</span>
+        </div>
+        <div class="quiz-header">
+            <span class="badge" id="essay-topic-title">Topic</span>
+            <span class="badge" id="essay-progress">Essay: 1 / 5</span>
+        </div>
+        <div id="essay-mini-scene"></div>
+        <div class="question-text" id="essay-question">Essay Question</div>
+        <div class="hint-box" id="essay-hint">💡 Hint: ...</div>
+        <input type="text" id="essay-input" class="essay-input" placeholder="Ketik jawaban bahasa Inggris di sini..." autocomplete="off">
+        <button type="button" id="essay-submit-btn" class="primary-btn green-btn" data-action="submit-essay">Periksa Jawaban ✅</button>
+        <div class="feedback" id="essay-feedback"></div>
+        <button type="button" class="nav-btn" data-action="home">🏠 Pilih Materi Lain</button>
+    </div>
+
+    <!-- 6. RESULT SCREEN -->
+    <div id="result-screen" class="hidden">
+        <h1>Great Job! 🎉</h1>
+        <p class="subtitle" id="result-topic">Semua tahap selesai!</p>
+        <div class="score-circle">
+            <div id="final-score">100</div>
+            <span>TOTAL SKOR</span>
+        </div>
+        <div class="score-breakdown" id="score-breakdown"></div>
+        <p id="result-message" style="font-size: 15px; color: #333; margin-bottom: 16px;"></p>
+        <button type="button" class="primary-btn" data-action="home">🔄 Pilih Materi Lainnya</button>
+    </div>
+</div>
+
+<!-- Birthday Scene SVG Template -->
+<template id="birthday-svg-tpl">
+    <div class="scene-box">
+        <svg viewBox="0 0 360 215" style="width:100%; max-width:320px; height:auto; display:block; margin:0 auto;">
+            <ellipse cx="55" cy="60" rx="18" ry="23" fill="#ff7675" stroke="#2d3436" stroke-width="2"/>
+            <path d="M55 83 Q58 100 72 115" fill="none" stroke="#2d3436" stroke-width="1.5"/>
+            <ellipse cx="88" cy="42" rx="18" ry="23" fill="#74b9ff" stroke="#2d3436" stroke-width="2"/>
+            <path d="M88 65 Q85 90 78 115" fill="none" stroke="#2d3436" stroke-width="1.5"/>
+            <ellipse cx="42" cy="100" rx="16" ry="21" fill="#ffeaa7" stroke="#2d3436" stroke-width="2"/>
+            <path d="M54 114 L70 120" fill="none" stroke="#2d3436" stroke-width="1.5"/>
+            <line x1="95" y1="62" x2="122" y2="62" stroke="#2d3436" stroke-width="1.5"/>
+            <circle cx="132" cy="62" r="11" fill="#ffeaa7" stroke="#2d3436" stroke-width="2"/>
+            <text x="132" y="66" font-size="12" font-weight="bold" text-anchor="middle" fill="#2d3436">3</text>
+
+            <line x1="40" y1="165" x2="255" y2="165" stroke="#2d3436" stroke-width="3"/>
+            <line x1="65" y1="165" x2="65" y2="205" stroke="#2d3436" stroke-width="3"/>
+            <line x1="230" y1="165" x2="230" y2="205" stroke="#2d3436" stroke-width="3"/>
+
+            <rect x="75" y="135" width="75" height="30" rx="3" fill="#fab1a0" stroke="#2d3436" stroke-width="2"/>
+            <path d="M75 142 Q84 149 93 142 Q103 149 112 142 Q122 149 131 142 Q140 149 150 142" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="87" y="112" width="51" height="23" rx="3" fill="#fd79a8" stroke="#2d3436" stroke-width="2"/>
+            <line x1="150" y1="150" x2="162" y2="150" stroke="#2d3436" stroke-width="1.5"/>
+            <circle cx="172" cy="150" r="11" fill="#ffeaa7" stroke="#2d3436" stroke-width="2"/>
+            <text x="172" y="154" font-size="12" font-weight="bold" text-anchor="middle" fill="#2d3436">1</text>
+
+            <g fill="#55efc4" stroke="#2d3436" stroke-width="1.5">
+                <rect x="92" y="96" width="5" height="16"/>
+                <rect x="101" y="96" width="5" height="16"/>
+                <rect x="110" y="96" width="5" height="16"/>
+                <rect x="119" y="96" width="5" height="16"/>
+                <rect x="128" y="96" width="5" height="16"/>
+            </g>
+            <g fill="#fdcb6e" stroke="#e17055" stroke-width="1">
+                <polygon points="94.5,87 91.5,94 97.5,94"/>
+                <polygon points="103.5,87 100.5,94 106.5,94"/>
+                <polygon points="112.5,87 109.5,94 115.5,94"/>
+                <polygon points="121.5,87 118.5,94 124.5,94"/>
+                <polygon points="130.5,87 127.5,94 133.5,94"/>
+            </g>
+            <line x1="133" y1="102" x2="156" y2="102" stroke="#2d3436" stroke-width="1.5"/>
+            <circle cx="166" cy="102" r="11" fill="#ffeaa7" stroke="#2d3436" stroke-width="2"/>
+            <text x="166" y="106" font-size="12" font-weight="bold" text-anchor="middle" fill="#2d3436">2</text>
+
+            <rect x="188" y="122" width="52" height="43" fill="#a29bfe" stroke="#2d3436" stroke-width="2"/>
+            <rect x="185" y="115" width="58" height="9" fill="#6c5ce7" stroke="#2d3436" stroke-width="2"/>
+            <line x1="214" y1="115" x2="214" y2="165" stroke="#ffeaa7" stroke-width="4"/>
+            <circle cx="207" cy="109" r="6" fill="none" stroke="#2d3436" stroke-width="2"/>
+            <circle cx="221" cy="109" r="6" fill="none" stroke="#2d3436" stroke-width="2"/>
+            <line x1="202" y1="155" x2="202" y2="182" stroke="#2d3436" stroke-width="1.5"/>
+            <circle cx="202" cy="193" r="11" fill="#ffeaa7" stroke="#2d3436" stroke-width="2"/>
+            <text x="202" y="197" font-size="12" font-weight="bold" text-anchor="middle" fill="#2d3436">4</text>
+
+            <polygon points="295,22 272,68 318,68" fill="#fdcb6e" stroke="#2d3436" stroke-width="2"/>
+            <circle cx="295" cy="18" r="5" fill="#ff7675" stroke="#2d3436" stroke-width="1.5"/>
+            <line x1="283" y1="45" x2="307" y2="45" stroke="#e17055" stroke-width="2"/>
+            <line x1="277" y1="57" x2="313" y2="57" stroke="#00b894" stroke-width="2"/>
+            <line x1="308" y1="45" x2="328" y2="45" stroke="#2d3436" stroke-width="1.5"/>
+            <circle cx="338" cy="45" r="11" fill="#ffeaa7" stroke="#2d3436" stroke-width="2"/>
+            <text x="338" y="49" font-size="12" font-weight="bold" text-anchor="middle" fill="#2d3436">6</text>
+
+            <rect x="268" y="102" width="52" height="36" fill="#ffffff" stroke="#2d3436" stroke-width="2"/>
+            <polyline points="268,102 294,122 320,102" fill="none" stroke="#2d3436" stroke-width="2"/>
+            <path d="M294 131 C288 125 288 119 294 123 C300 119 300 125 294 131 Z" fill="#ff7675" stroke="#2d3436" stroke-width="1"/>
+            <line x1="308" y1="128" x2="332" y2="165" stroke="#2d3436" stroke-width="1.5"/>
+            <circle cx="338" cy="175" r="11" fill="#ffeaa7" stroke="#2d3436" stroke-width="2"/>
+            <text x="338" y="179" font-size="12" font-weight="bold" text-anchor="middle" fill="#2d3436">5</text>
+        </svg>
+    </div>
+</template>
+
+<script>
+    var topicsData = {"birthday_puzzle": {"title": "🎂 Birthday Party Puzzle", "subtitle": "Gambar pesta ulang tahun (1-6) + isian di sampingnya + PG + Essay", "category": "puzzle", "material": {"summary": "Perhatikan gambar pesta ulang tahun dan nomor petunjuk 1 sampai 6:\n• 1 = a birthday cake (kue ulang tahun)\n• 2 = candles (lilin — ada 5 lilin di atas kue)\n• 3 = balloons (balon-balon)\n• 4 = a present (hadiah / kado)\n• 5 = a birthday card (kartu ucapan ulang tahun)\n• 6 = a party hat (topi pesta)", "vocab": ["1 = a birthday cake (Kue ulang tahun)", "2 = candles (Lilin — jumlahnya 5 buah)", "3 = balloons (Balon-balon)", "4 = a present (Kado / hadiah)", "5 = a birthday card (Kartu ulang tahun)", "6 = a party hat (Topi pesta)"]}, "picture_fill": {"mode": "scene_with_side_inputs", "instruction": "Lihat nomor 1–6 pada gambar di sebelah kiri, lalu ketik nama bahasa Inggrisnya di kolom isian sebelah kanan!", "word_bank": ["a birthday cake", "candles", "balloons", "a present", "a birthday card", "a party hat"], "scene_id": "birthday_scene", "items": [{"label": "No. 1", "placeholder": "Kue ulang tahun...", "answers": ["a birthday cake", "birthday cake", "cake"]}, {"label": "No. 2", "placeholder": "Lilin-lilin...", "answers": ["candles", "candle"]}, {"label": "No. 3", "placeholder": "Balon-balon...", "answers": ["balloons", "balloon"]}, {"label": "No. 4", "placeholder": "Kado / hadiah...", "answers": ["a present", "present"]}, {"label": "No. 5", "placeholder": "Kartu ulang tahun...", "answers": ["a birthday card", "birthday card", "card"]}, {"label": "No. 6", "placeholder": "Topi pesta...", "answers": ["a party hat", "party hat", "hat"]}]}, "mc": [{"q": "Look at number 1 on the table. What is number 1?", "options": ["A birthday cake", "A party hat", "Balloons", "A birthday card"], "answer": 0}, {"q": "Look at number 2 on top of the cake. What are they?", "options": ["Balloons", "Candles", "A present", "A party hat"], "answer": 1}, {"q": "Look at number 3 floating in the air. What are they?", "options": ["Candles", "A birthday card", "Balloons", "A birthday cake"], "answer": 2}, {"q": "Look at number 4 on the table next to the cake. What is it?", "options": ["A present", "A party hat", "Candles", "Balloons"], "answer": 0}, {"q": "Look at number 5 (the envelope with a heart). What is it?", "options": ["A birthday cake", "A birthday card", "A party hat", "A present"], "answer": 1}, {"q": "Look at number 6 at the top right. What is it?", "options": ["A present", "Candles", "A party hat", "Balloons"], "answer": 2}, {"q": "Count the candles on the cake! How old is the birthday child?", "options": ["3 years old", "4 years old", "5 years old", "6 years old"], "answer": 2}], "essay": [{"q": "Count the candles on the cake. How old is the birthday child?", "answers": ["5", "five", "5 years old", "five years old", "he is 5 years old", "she is 5 years old"], "hint": "Hitung jumlah lilin di atas kue (5)"}, {"q": "What is the English for 'Topi pesta' (No. 6)?", "answers": ["a party hat", "party hat"], "hint": "a party hat"}, {"q": "What is the English for 'Kartu ulang tahun' (No. 5)?", "answers": ["a birthday card", "birthday card"], "hint": "a birthday card"}]}, "pre_test": {"title": "📝 Pre Test (Pre-A1 Assessment)", "subtitle": "100% Soal Asli English Pre-A1 Level Assessment Test (Part A, B, C, D, E)", "category": "affan", "material": {"summary": "Materi & Kunci Jawaban English Pre-A1 Level Assessment Test:\n• PART B Word Box:\n  red – two – eyes – apple – cat – bus – book – nose – triangle – milk – mother – chair – banana – head – fish – five – blue – pen – dog – leg (dan nama Affan untuk No. 1)\n• PART C Negative (-):\n  - Pakai 'am not / is not / are not' untuk to be (Contoh: I am a student -> I am NOT a student)\n  - Pakai 'do not (don't) / does not (doesn't)' untuk kata kerja (Contoh: I like bananas -> I do not like bananas | She likes milk -> She does not like milk)\n• PART D Reading Text ('My Family and Me'):\n  Hello! My name is Putri. I am seven years old. I live in Bekasi. I have a cat. Its name is Momo. Momo is white. It likes fish. I have a brother. His name is Beni. He is five years old. He likes bananas. My favourite colour is pink. My favourite fruit is strawberry. My favourite food is fried rice. I go to school by bus. At school, I have a blue bag and a red pencil.", "vocab": ["Part A: 30 soal Pilihan Ganda (Alphabet, Numbers, Intro, Colours, Shapes, Food/Drink, Animals, Body, Rooms, Things, Transport)", "Part B: 20 soal Fill in the Blanks menggunakan kata-kata dari Word Box", "Part C: 10 soal Change the sentences into negative (-)", "Part D & E: 5 soal Reading Comprehension (Putri) + 5 soal Writing (Complete sentences)"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "PART B – FILL IN THE BLANKS: Complete the sentences with the correct words from the box!", "word_bank": ["Affan", "red", "two", "eyes", "apple", "cat", "bus", "book", "nose", "triangle", "milk", "mother", "chair", "banana", "head", "fish", "five", "blue", "pen", "dog", "legs"], "items": [{"icon": "num_1", "clue": "1. My name is _______. I am eight years old.", "placeholder": "Tulis nama...", "answers": ["affan"]}, {"icon": "num_2", "clue": "2. This is an _______. It is a red fruit.", "placeholder": "Pilih dari box...", "answers": ["apple"]}, {"icon": "num_3", "clue": "3. I have _______ eyes. I can see with them.", "placeholder": "Pilih dari box...", "answers": ["two", "2"]}, {"icon": "num_4", "clue": "4. I smell with my _______.", "placeholder": "Pilih dari box...", "answers": ["nose"]}, {"icon": "num_5", "clue": "5. I have one _______. I wear a hat on it.", "placeholder": "Pilih dari box...", "answers": ["head"]}, {"icon": "num_6", "clue": "6. I drink _______ in the morning. It is white.", "placeholder": "Pilih dari box...", "answers": ["milk"]}, {"icon": "num_7", "clue": "7. I eat a _______. It is yellow and sweet.", "placeholder": "Pilih dari box...", "answers": ["banana"]}, {"icon": "num_8", "clue": "8. A _______ says 'woof, woof'.", "placeholder": "Pilih dari box...", "answers": ["dog"]}, {"icon": "num_9", "clue": "9. A _______ says 'meow, meow'.", "placeholder": "Pilih dari box...", "answers": ["cat"]}, {"icon": "num_10", "clue": "10. A _______ swims in the water.", "placeholder": "Pilih dari box...", "answers": ["fish"]}, {"icon": "num_11", "clue": "11. I have _______ hands. One and one.", "placeholder": "Pilih dari box...", "answers": ["two", "2"]}, {"icon": "num_12", "clue": "12. I have _______ fingers on one hand.", "placeholder": "Pilih dari box...", "answers": ["five", "5"]}, {"icon": "num_13", "clue": "13. The sky is _______. It is a beautiful colour.", "placeholder": "Pilih dari box...", "answers": ["blue"]}, {"icon": "num_14", "clue": "14. The roof of my house is _______. It is a shape.", "placeholder": "Pilih dari box...", "answers": ["triangle"]}, {"icon": "num_15", "clue": "15. I sit on a _______ in the classroom.", "placeholder": "Pilih dari box...", "answers": ["chair"]}, {"icon": "num_16", "clue": "16. I read a _______. It has many pictures.", "placeholder": "Pilih dari box...", "answers": ["book"]}, {"icon": "num_17", "clue": "17. I write with a _______. It is blue.", "placeholder": "Pilih dari box...", "answers": ["pen"]}, {"icon": "num_18", "clue": "18. I go to school by _______. It is big.", "placeholder": "Pilih dari box...", "answers": ["bus"]}, {"icon": "num_19", "clue": "19. My _______ cooks rice for me. She is kind.", "placeholder": "Pilih dari box...", "answers": ["mother"]}, {"icon": "num_20", "clue": "20. I walk with my _______. I have two legs.", "placeholder": "Pilih dari box...", "answers": ["legs", "leg"]}]}, "mc": [{"q": "1. What letter comes after B?", "options": ["a. A", "b. C", "c. D", "d. E"], "answer": 1}, {"q": "2. What letter comes before M?", "options": ["a. K", "b. L", "c. N", "d. O"], "answer": 1}, {"q": "3. How do you spell “cat”?", "options": ["a. C – A – T", "b. K – A – T", "c. C – E – T", "d. C – A – D"], "answer": 0}, {"q": "4. What number is “seven”?", "options": ["a. 6", "b. 7", "c. 8", "d. 9"], "answer": 1}, {"q": "5. What number comes after ten?", "options": ["a. Nine", "b. Eleven", "c. Twelve", "d. Twenty"], "answer": 1}, {"q": "6. “Hello, what is your name?” – You answer:", "options": ["a. I am nine years old.", "b. My name is Sinta.", "c. I live in Bekasi.", "d. I like apples."], "answer": 1}, {"q": "7. “How old are you?” – You answer:", "options": ["a. I am fine, thank you.", "b. I am seven years old.", "c. My name is Budi.", "d. I am from Indonesia."], "answer": 1}, {"q": "8. “Where do you live?” – You answer:", "options": ["a. I live in Bekasi.", "b. I am eight years old.", "c. I like bananas.", "d. My name is Andi."], "answer": 0}, {"q": "9. Which one is a colour?", "options": ["a. Dog", "b. Red", "c. Book", "d. Table"], "answer": 1}, {"q": "10. The sky is ___", "options": ["a. Red", "b. Green", "c. Blue", "d. Black"], "answer": 2}, {"q": "11. Banana is ___", "options": ["a. Red", "b. Blue", "c. Purple", "d. Yellow"], "answer": 3}, {"q": "12. Which one is a shape?", "options": ["a. Circle", "b. Apple", "c. Cat", "d. Water"], "answer": 0}, {"q": "13. A ball is ___", "options": ["a. Square", "b. Triangle", "c. Circle", "d. Star"], "answer": 2}, {"q": "14. Which one is food?", "options": ["a. Milk", "b. Rice", "c. Juice", "d. Water"], "answer": 1}, {"q": "15. Which one is a drink?", "options": ["a. Bread", "b. Noodle", "c. Milk", "d. Egg"], "answer": 2}, {"q": "16. I eat ___ for breakfast.", "options": ["a. Water", "b. Bread", "c. Juice", "d. Tea"], "answer": 1}, {"q": "17. Which one is a fruit?", "options": ["a. Carrot", "b. Potato", "c. Apple", "d. Cabbage"], "answer": 2}, {"q": "18. The monkey eats ___", "options": ["a. Banana", "b. Rice", "c. Bread", "d. Milk"], "answer": 0}, {"q": "19. Which one is an animal?", "options": ["a. Table", "b. Chair", "c. Dog", "d. Pencil"], "answer": 2}, {"q": "20. “Meow, meow” – What animal is it?", "options": ["a. Dog", "b. Cat", "c. Bird", "d. Fish"], "answer": 1}, {"q": "21. A fish lives in ___", "options": ["a. The sky", "b. The water", "c. The tree", "d. The house"], "answer": 1}, {"q": "22. We see with our ___", "options": ["a. Ears", "b. Nose", "c. Eyes", "d. Mouth"], "answer": 2}, {"q": "23. We eat with our ___", "options": ["a. Eyes", "b. Mouth", "c. Ears", "d. Legs"], "answer": 1}, {"q": "24. How many fingers do we have on one hand?", "options": ["a. Four", "b. Five", "c. Six", "d. Ten"], "answer": 1}, {"q": "25. We sleep in the ___", "options": ["a. Kitchen", "b. Bedroom", "c. Bathroom", "d. Garden"], "answer": 1}, {"q": "26. We cook in the ___", "options": ["a. Bedroom", "b. Bathroom", "c. Kitchen", "d. Living room"], "answer": 2}, {"q": "27. We write with a ___", "options": ["a. Book", "b. Pencil", "c. Table", "d. Chair"], "answer": 1}, {"q": "28. We put our books in a ___", "options": ["a. Bag", "b. Shoe", "c. Hat", "d. Plate"], "answer": 0}, {"q": "29. Which one is transportation?", "options": ["a. House", "b. Bus", "c. Apple", "d. Cat"], "answer": 1}, {"q": "30. We fly in the sky by ___", "options": ["a. Car", "b. Train", "c. Airplane", "d. Bicycle"], "answer": 2}], "essay": [{"q": "[Part C - Negative (-)] 1. I am a student. -> (-)", "answers": ["i am not a student", "im not a student"], "hint": "I am NOT a student."}, {"q": "[Part C - Negative (-)] 2. She is my friend. -> (-)", "answers": ["she is not my friend", "she isnt my friend"], "hint": "She is not my friend."}, {"q": "[Part C - Negative (-)] 3. He is seven years old. -> (-)", "answers": ["he is not seven years old", "he isnt seven years old", "he is not 7 years old"], "hint": "He is not seven years old."}, {"q": "[Part C - Negative (-)] 4. This is a cat. -> (-)", "answers": ["this is not a cat", "this isnt a cat"], "hint": "This is not a cat."}, {"q": "[Part C - Negative (-)] 5. That is a red apple. -> (-)", "answers": ["that is not a red apple", "that isnt a red apple"], "hint": "That is not a red apple."}, {"q": "[Part C - Negative (-)] 6. I like bananas. -> (-)", "answers": ["i do not like bananas", "i dont like bananas"], "hint": "I do not like bananas. / I don't like bananas."}, {"q": "[Part C - Negative (-)] 7. She likes milk. -> (-)", "answers": ["she does not like milk", "she doesnt like milk"], "hint": "She does not like milk. / She doesn't like milk."}, {"q": "[Part C - Negative (-)] 8. I have a dog. -> (-)", "answers": ["i do not have a dog", "i dont have a dog"], "hint": "I do not have a dog. / I don't have a dog."}, {"q": "[Part C - Negative (-)] 9. He has a blue pen. -> (-)", "answers": ["he does not have a blue pen", "he doesnt have a blue pen"], "hint": "He does not have a blue pen. / He doesn't have a blue pen."}, {"q": "[Part C - Negative (-)] 10. We have five pencils. -> (-)", "answers": ["we do not have five pencils", "we dont have five pencils"], "hint": "We do not have five pencils. / We don't have five pencils."}, {"q": "[Part D - Reading: My Family and Me] 1. What is her name?", "answers": ["her name is putri", "she is putri", "my name is putri", "putri"], "hint": "Her name is Putri."}, {"q": "[Part D - Reading: My Family and Me] 2. How old is Putri?", "answers": ["she is seven years old", "she is 7 years old", "seven years old", "7 years old"], "hint": "She is seven years old."}, {"q": "[Part D - Reading: My Family and Me] 3. What animal does Putri have?", "answers": ["she has a cat", "a cat", "cat", "she has a cat named momo"], "hint": "She has a cat (Momo)."}, {"q": "[Part D - Reading: My Family and Me] 4. What is Putri's favourite colour?", "answers": ["her favourite colour is pink", "pink", "it is pink"], "hint": "Her favourite colour is pink."}, {"q": "[Part D - Reading: My Family and Me] 5. How does Putri go to school?", "answers": ["she goes to school by bus", "by bus"], "hint": "She goes to school by bus."}, {"q": "[Part E - Writing] 1. Introduce yourself. Write your name and age. (Complete sentences)", "answers": ["hello my name is affan i am seven years old", "my name is affan i am seven years old", "hello my name is affan i am eight years old", "my name is affan i am eight years old", "my name is affan i am 7 years old", "my name is affan i am 8 years old"], "hint": "Hello! My name is Affan. I am seven years old."}, {"q": "[Part E - Writing] 2. Write 2 sentences about your family. Who is in your family?", "answers": ["i have a father and a mother", "this is my family i have a mother and a father", "my family has father mother and me", "i live with my father and mother"], "hint": "Contoh: I have a father and a mother. I love my family."}, {"q": "[Part E - Writing] 3. Write 2 sentences about your favourite food and drink.", "answers": ["my favourite food is egg my favourite drink is water", "i like egg and water", "my favourite food is fried rice my favourite drink is milk", "my favourite food is rice my favourite drink is water"], "hint": "Contoh: My favourite food is egg. My favourite drink is water."}, {"q": "[Part E - Writing] 4. Write 2 sentences about your favourite animal and colour.", "answers": ["my favourite animal is fish my favourite colour is red", "my favourite animal is a fish my favourite colour is red", "my favourite animal is cat my favourite colour is blue", "i like fish my favourite colour is red"], "hint": "Contoh: My favourite animal is fish. My favourite colour is red."}, {"q": "[Part E - Writing] 5. Write 2 sentences about things in your school bag. What do you have?", "answers": ["i have a pencil case a pencil and an eraser", "i have a book a pencil and an eraser", "in my bag i have a pencil and an eraser", "i have a pencil and an eraser"], "hint": "Contoh: I have a pencil case and a pencil. I also have an eraser."}]}, "food": {"title": "🍕 Food & Drinks", "subtitle": "Gambar makanan & minuman + isian samping + PG + Essay", "category": "affan", "material": {"summary": "Food is something we eat. Drink is something we drink.\n• Useful Sentences:\n  - What food do you like? -> I like pizza. / I like rice.\n  - Do you like ice cream? -> Yes, I do. / No, I don't.\n  - What drink do you like? -> I like orange juice.\n• Food from Indonesia: nasi goreng (fried rice), sate (satay), bakso (meatball soup), lemper (sticky rice with chicken).", "vocab": ["Food: rice (nasi), bread (roti), noodles (mie), chicken (ayam), fish (ikan), burger (burger), pizza (piza), egg (telur), salad (salad), fries (kentang goreng), cake (kue)", "Drinks: water (air), milk (susu), juice (jus), tea (teh), lemonade (limun)", "Indonesian Food: bakso = meatball soup | lemper = sticky rice with chicken | sate = satay"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar makanan & minuman di kiri, lalu ketik bahasa Inggrisnya di kotak sebelah kanan!", "word_bank": ["bread", "rice", "egg", "milk", "pizza", "cake"], "items": [{"icon": "bread", "clue": "br_ad (Roti)", "placeholder": "Ketik: bread...", "answers": ["bread"]}, {"icon": "rice", "clue": "ri_e (Nasi)", "placeholder": "Ketik: rice...", "answers": ["rice"]}, {"icon": "egg", "clue": "e_g (Telur)", "placeholder": "Ketik: egg...", "answers": ["egg"]}, {"icon": "milk", "clue": "m_lk (Susu)", "placeholder": "Ketik: milk...", "answers": ["milk"]}, {"icon": "pizza", "clue": "pi_za (Piza)", "placeholder": "Ketik: pizza...", "answers": ["pizza"]}, {"icon": "cake", "clue": "ca_e (Kue)", "placeholder": "Ketik: cake...", "answers": ["cake"]}]}, "mc": [{"q": "What food do you like? (Gambar semangkuk nasi)", "options": ["I like water", "I like rice", "I like tea"], "answer": 1}, {"q": "Do you like ice cream? (Jawaban positif)", "options": ["Yes, I do", "No, I don't", "I like bread"], "answer": 0}, {"q": "What drink do you like? (Gambar sekotak susu)", "options": ["I like salad", "I like milk", "I like chicken"], "answer": 1}, {"q": "What is the English translation for 'Bakso'?", "options": ["Fried rice", "Meatball soup", "Sticky rice with chicken", "Satay"], "answer": 1}, {"q": "What is 'Lemper' in English according to the worksheet?", "options": ["Sticky rice with chicken", "Meatball soup", "Fried chicken", "Noodles"], "answer": 0}, {"q": "In Reading 'Tom and Emma's Picnic': Tom is hungry. What does Emma give him?", "options": ["Some salad", "Some pasta", "A glass of lemonade", "A sandwich"], "answer": 1}, {"q": "In Reading 'Tom and Emma's Picnic': Emma is thirsty. What does Tom give her?", "options": ["A glass of lemonade", "Some pasta", "A cupcake", "Some soup"], "answer": 0}], "essay": [{"q": "Arrange the words: like - I - rice -> _______", "answers": ["i like rice"], "hint": "I like rice"}, {"q": "Arrange the words: you - do - ice cream - like - ? -> _______", "answers": ["do you like ice cream", "do you like ice cream?"], "hint": "Do you like ice cream?"}, {"q": "Arrange the words: juice - I - orange - like -> _______", "answers": ["i like orange juice"], "hint": "I like orange juice"}, {"q": "Arrange the words: do - burger - you - like - ? -> _______", "answers": ["do you like burger", "do you like burger?"], "hint": "Do you like burger?"}, {"q": "Arrange the words: tea - like - I -> _______", "answers": ["i like tea"], "hint": "I like tea"}]}, "weather": {"title": "📅 Days & Months", "subtitle": "Hari, bulan, huruf kapital, tebak hari berikutnya + isian", "category": "affan", "material": {"summary": "IMPORTANT! Days and months ALWAYS begin with a CAPITAL letter (Monday ✅, monday ❌ | January ✅, january ❌).\n• Weekdays (Hari sekolah/kerja) = Monday to Friday.\n• Weekend (Akhir pekan) = Saturday + Sunday.\n• February has 28 or 29 days.", "vocab": ["Days: Sunday (Minggu), Monday (Senin), Tuesday (Selasa), Wednesday (Rabu), Thursday (Kamis), Friday (Jumat), Saturday (Sabtu)", "Months: January, February, March, April, May, June, July, August, September, October, November, December", "Weekend = Saturday + Sunday | Weekdays = Monday to Friday"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Perhatikan petunjuk kalender/ikon di kiri, lalu ketik nama Hari atau Bulan dalam bahasa Inggris di sampingnya!", "word_bank": ["Monday", "Wednesday", "Sunday", "January", "February", "December"], "items": [{"icon": "cal_mon", "clue": "Hari Senin", "placeholder": "Ketik: Monday...", "answers": ["monday"]}, {"icon": "cal_wed", "clue": "Hari Rabu", "placeholder": "Ketik: Wednesday...", "answers": ["wednesday"]}, {"icon": "cal_sun", "clue": "Hari Minggu (Weekend)", "placeholder": "Ketik: Sunday...", "answers": ["sunday"]}, {"icon": "cal_jan", "clue": "Bulan ke-1 (31 hari)", "placeholder": "Ketik: January...", "answers": ["january"]}, {"icon": "cal_feb", "clue": "Bulan ke-2 (28/29 hari)", "placeholder": "Ketik: February...", "answers": ["february"]}, {"icon": "cal_dec", "clue": "Bulan ke-12 (Terakhir)", "placeholder": "Ketik: December...", "answers": ["december"]}]}, "mc": [{"q": "Which writing is CORRECT in English?", "options": ["monday", "Monday", "MONDAY", "mOnday"], "answer": 1}, {"q": "Which days are called the 'Weekend'?", "options": ["Monday and Tuesday", "Wednesday and Thursday", "Saturday and Sunday", "Friday and Saturday"], "answer": 2}, {"q": "What day comes next after Monday?", "options": ["Sunday", "Tuesday", "Wednesday", "Thursday"], "answer": 1}, {"q": "What day comes next after Thursday?", "options": ["Wednesday", "Friday", "Saturday", "Monday"], "answer": 1}, {"q": "What day comes next after Saturday?", "options": ["Sunday", "Friday", "Monday", "Tuesday"], "answer": 0}, {"q": "How many days does February have?", "options": ["30 days", "31 days", "28 or 29 days", "25 days"], "answer": 2}, {"q": "Which month comes right after October?", "options": ["September", "November", "December", "August"], "answer": 1}], "essay": [{"q": "Unscramble the month: najuary -> _______", "answers": ["january"], "hint": "Bulan ke-1"}, {"q": "Unscramble the month: rcham -> _______", "answers": ["march"], "hint": "Bulan ke-3"}, {"q": "Unscramble the month: lirap -> _______", "answers": ["april"], "hint": "Bulan ke-4"}, {"q": "Unscramble the month: ebespmre -> _______", "answers": ["september"], "hint": "Bulan ke-9"}, {"q": "What is the English word for 'Selasa'?", "answers": ["tuesday"], "hint": "T-U-E-S-D-A-Y"}]}, "animals": {"title": "🦁 Animals", "subtitle": "Gambar hewan + isian nama hewan + PG + Essay", "category": "affan", "material": {"summary": "An animal is a living thing. Animals can walk, run, fly, swim, or jump.\n• Pattern 1: This is a/an + animal (Gunakan 'an' untuk huruf vokal: This is an elephant).\n• Pattern 2: The animal is + adjective (The cat is small, The elephant is big, The snake is long, The rabbit is cute).", "vocab": ["Cat = Kucing | Dog = Anjing | Bird = Burung | Fish = Ikan", "Rabbit = Kelinci | Cow = Sapi | Goat = Kambing | Horse = Kuda", "Chicken = Ayam | Duck = Bebek | Elephant = Gajah | Lion = Singa | Snake = Ular"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar hewan di sebelah kiri, lalu ketik nama bahasa Inggrisnya di sampingnya!", "word_bank": ["cat", "dog", "bird", "fish", "rabbit", "elephant"], "items": [{"icon": "cat", "clue": "Kucing (small)", "placeholder": "Ketik: cat...", "answers": ["cat", "a cat"]}, {"icon": "dog", "clue": "Anjing (barks)", "placeholder": "Ketik: dog...", "answers": ["dog", "a dog"]}, {"icon": "bird", "clue": "Burung (can fly)", "placeholder": "Ketik: bird...", "answers": ["bird", "a bird"]}, {"icon": "fish", "clue": "Ikan (can swim)", "placeholder": "Ketik: fish...", "answers": ["fish", "a fish"]}, {"icon": "rabbit", "clue": "Kelinci (cute)", "placeholder": "Ketik: rabbit...", "answers": ["rabbit", "a rabbit"]}, {"icon": "elephant", "clue": "Gajah (big, trunk)", "placeholder": "Ketik: elephant...", "answers": ["elephant", "an elephant"]}]}, "mc": [{"q": "What animal is known as 'man's best friend' and barks?", "options": ["Cat", "Dog", "Bird", "Fish"], "answer": 1}, {"q": "Which animal is very large, grey, and has a long trunk?", "options": ["Mouse", "Elephant", "Cat", "Rabbit"], "answer": 1}, {"q": "Complete Pattern 1: This is _______ elephant.", "options": ["a", "an", "the", "two"], "answer": 1}, {"q": "What can a bird do? 'The bird can _______.'", "options": ["swim", "run", "fly", "jump"], "answer": 2}, {"q": "How do we describe a snake? 'The snake is _______.'", "options": ["short", "long", "small", "cute"], "answer": 1}, {"q": "What is the Indonesian meaning of 'Goat'?", "options": ["Kuda", "Sapi", "Kambing", "Bebek"], "answer": 2}], "essay": [{"q": "Translate into English: 'Ayam' = _______.", "answers": ["chicken", "a chicken"], "hint": "C-H-I-C-K-E-N"}, {"q": "Complete the sentence: This is _______ elephant. (a / an)", "answers": ["an"], "hint": "Gunakan 'an' sebelum huruf vokal"}, {"q": "Complete the sentence: The horse can _______. (berlari)", "answers": ["run"], "hint": "R-U-N"}, {"q": "Translate into English: 'Kelinci itu lucu.'", "answers": ["the rabbit is cute", "rabbit is cute"], "hint": "The rabbit is cute"}]}, "transport": {"title": "✈️ Transportation", "subtitle": "Gambar kendaraan + isian samping + PG + Essay", "category": "affan", "material": {"summary": "Transportation means the vehicles we use to go from one place to another.\n• Types: Land (car, bus, train, bicycle), Water (boat, ship), Air (airplane, helicopter).\n• Going to school: I go to school by car / by bus / on foot (berjalan kaki).", "vocab": ["Car = Mobil | Bus = Bus | Bicycle = Sepeda | Train = Kereta api", "Boat = Perahu | Ship = Kapal laut | Airplane = Pesawat | Helicopter = Helikopter", "I go to school on foot = Saya pergi ke sekolah dengan berjalan kaki"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar alat transportasi di kiri, lalu ketik nama bahasa Inggrisnya di sampingnya!", "word_bank": ["car", "bus", "bicycle", "train", "boat", "airplane"], "items": [{"icon": "car", "clue": "Mobil (on land)", "placeholder": "Ketik: car...", "answers": ["car", "a car"]}, {"icon": "bus", "clue": "Bus (many people)", "placeholder": "Ketik: bus...", "answers": ["bus", "a bus"]}, {"icon": "bicycle", "clue": "Sepeda (two wheels)", "placeholder": "Ketik: bicycle...", "answers": ["bicycle", "a bicycle", "bike"]}, {"icon": "train", "clue": "Kereta api (tracks)", "placeholder": "Ketik: train...", "answers": ["train", "a train"]}, {"icon": "boat", "clue": "Perahu (on water)", "placeholder": "Ketik: boat...", "answers": ["boat", "a boat"]}, {"icon": "airplane", "clue": "Pesawat (in the sky)", "placeholder": "Ketik: airplane...", "answers": ["airplane", "an airplane", "plane"]}]}, "mc": [{"q": "Complete the sentence: An _______ flies in the sky.", "options": ["car", "airplane", "boat", "train"], "answer": 1}, {"q": "Which vehicle has two wheels?", "options": ["A bus", "A bicycle", "A boat", "A ship"], "answer": 1}, {"q": "Complete the sentence: A _______ travels on the water.", "options": ["train", "car", "boat", "bicycle"], "answer": 2}, {"q": "Choose the correct article: 'This is _______ airplane.'", "options": ["a", "an", "two", "on"], "answer": 1}, {"q": "How do you say 'Saya pergi ke sekolah dengan berjalan kaki' in English?", "options": ["I go to school by foot", "I go to school on foot", "I go to school by car", "I go to school by bus"], "answer": 1}], "essay": [{"q": "Complete the sentence: A car travels on _______.", "answers": ["land"], "hint": "Darat in English (L-A-N-D)"}, {"q": "Complete the sentence: A train travels on railway _______.", "answers": ["tracks", "track"], "hint": "Rel kereta (T-R-A-C-K-S)"}, {"q": "Complete the sentence: I go to school _______ foot.", "answers": ["on"], "hint": "on"}, {"q": "Translate into English: 'Saya punya sepeda.'", "answers": ["i have a bicycle", "i have bicycle", "i have a bike"], "hint": "I have a bicycle"}]}, "routines": {"title": "⏰ Daily Activities", "subtitle": "Gambar kegiatan harian + isian samping + PG + Essay", "category": "affan", "material": {"summary": "Pola Kalimat Kegiatan Sehari-hari:\n• Positif: I + activity + at ... o'clock (I wake up at 5 o'clock).\n• Negatif: I don't + activity (I don't watch TV in the morning).", "vocab": ["Wake up = Bangun tidur | Brush my teeth = Menggosok gigi | Take a bath = Mandi", "Have breakfast = Sarapan | Go to school = Pergi ke sekolah | Have lunch = Makan siang", "Watch TV = Menonton TV | Go to sleep = Pergi tidur"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar kegiatan di sebelah kiri, lalu ketik bahasa Inggrisnya di kotak sebelah kanan!", "word_bank": ["wake up", "brush my teeth", "take a bath", "have breakfast", "go to school", "go to sleep"], "items": [{"icon": "wake_up", "clue": "Bangun tidur", "placeholder": "Ketik: wake up...", "answers": ["wake up", "get up"]}, {"icon": "brush_teeth", "clue": "Menggosok gigi", "placeholder": "Ketik: brush my teeth...", "answers": ["brush my teeth", "brush teeth"]}, {"icon": "bath", "clue": "Mandi", "placeholder": "Ketik: take a bath...", "answers": ["take a bath", "take a shower"]}, {"icon": "breakfast", "clue": "Sarapan pagi", "placeholder": "Ketik: have breakfast...", "answers": ["have breakfast", "eat breakfast"]}, {"icon": "school", "clue": "Pergi ke sekolah", "placeholder": "Ketik: go to school...", "answers": ["go to school"]}, {"icon": "sleep", "clue": "Pergi tidur", "placeholder": "Ketik: go to sleep...", "answers": ["go to sleep", "sleep"]}]}, "mc": [{"q": "What is the Indonesian meaning of 'Brush my teeth'?", "options": ["Mandi", "Menggosok gigi", "Makan pagi", "Bangun tidur"], "answer": 1}, {"q": "What is the Indonesian meaning of 'Come home'?", "options": ["Pergi ke sekolah", "Pulang ke rumah", "Pergi tidur", "Menonton TV"], "answer": 1}, {"q": "How do you make a negative sentence? 'I _______ watch TV in the morning.'", "options": ["no", "not", "don't", "am not"], "answer": 2}, {"q": "In Siti's daily text: What time does Siti have breakfast?", "options": ["At 5 o'clock", "At 6 o'clock", "At 12 o'clock", "At 9 o'clock"], "answer": 1}], "essay": [{"q": "What is the English phrase for 'Makan siang'?", "answers": ["have lunch", "lunch"], "hint": "Have lunch"}, {"q": "Complete the negative sentence: I _______ go to school in the evening.", "answers": ["don't", "do not"], "hint": "don't"}, {"q": "Translate into English: 'Saya pergi tidur jam 9.'", "answers": ["i go to sleep at 9 o'clock", "i go to sleep at 9", "i sleep at 9 o'clock"], "hint": "I go to sleep at 9 o'clock"}]}, "clothes": {"title": "👕 Clothes", "subtitle": "Gambar pakaian + isian samping + PG + Essay", "category": "affan", "material": {"summary": "Pola Kalimat Pakaian & Warna:\n• Pattern 1 (One Item): It's a + color + clothing item (It's a red T-shirt).\n• Pattern 2 (Plural): These are + color + plural item (These are black shoes).", "vocab": ["T-shirt = Kaos | Shirt = Kemeja | Trousers = Celana panjang | Shorts = Celana pendek", "Dress = Gaun | Skirt = Rok | Jacket = Jaket | Hat = Topi | Shoes = Sepatu | Socks = Kaus kaki"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar pakaian di kiri, lalu ketik nama bahasa Inggrisnya di sampingnya!", "word_bank": ["T-shirt", "trousers", "dress", "jacket", "hat", "shoes"], "items": [{"icon": "tshirt", "clue": "Kaos", "placeholder": "Ketik: T-shirt...", "answers": ["t-shirt", "tshirt", "a t-shirt"]}, {"icon": "trousers", "clue": "Celana panjang", "placeholder": "Ketik: trousers...", "answers": ["trousers", "pants"]}, {"icon": "dress", "clue": "Gaun", "placeholder": "Ketik: dress...", "answers": ["dress", "a dress"]}, {"icon": "jacket", "clue": "Jaket", "placeholder": "Ketik: jacket...", "answers": ["jacket", "a jacket"]}, {"icon": "hat", "clue": "Topi", "placeholder": "Ketik: hat...", "answers": ["hat", "a hat"]}, {"icon": "shoes", "clue": "Sepatu", "placeholder": "Ketik: shoes...", "answers": ["shoes", "shoe"]}]}, "mc": [{"q": "You wear it on your head. What is it?", "options": ["Hat", "Shoes", "Trousers", "Socks"], "answer": 0}, {"q": "You wear them on your feet. What are they?", "options": ["Dress", "Shoes", "Shirt", "Hat"], "answer": 1}, {"q": "Which sentence is grammatically correct?", "options": ["It's a hat.", "It's an shoes.", "These is socks.", "These are a shirt."], "answer": 0}, {"q": "What is the Indonesian meaning of 'Trousers'?", "options": ["Celana pendek", "Celana panjang", "Kaus kaki", "Gaun"], "answer": 1}], "essay": [{"q": "What is the English word for 'Kaus kaki'?", "answers": ["socks", "sock"], "hint": "S-O-C-K-S"}, {"q": "Translate into English: 'Ini adalah kaos merah.'", "answers": ["it's a red t-shirt", "it is a red t-shirt", "this is a red t-shirt"], "hint": "It's a red T-shirt"}]}, "showtell": {"title": "🎁 Show & Tell", "subtitle": "Benda kesayangan + isian samping + PG + Essay", "category": "affan", "material": {"summary": "4 Langkah Show and Tell:\n1. Sapa: Hello!\n2. Show (Tunjukkan): This is my [benda].\n3. Tell (Warna & Perasaan): It is [warna]. I like it.\n4. Tutup: Thank you!", "vocab": ["Ball = Bola | Doll = Boneka | Book = Buku | Bag = Tas | Toy car = Mobil mainan", "Eraser = Penghapus | Sharpener = Rautan | Stand up = Berdiri | Sit down = Duduk"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar benda di sebelah kiri, lalu ketik nama bahasa Inggrisnya di sampingnya!", "word_bank": ["ball", "doll", "book", "bag", "toy car", "eraser"], "items": [{"icon": "ball", "clue": "Bola", "placeholder": "Ketik: ball...", "answers": ["ball", "a ball"]}, {"icon": "doll", "clue": "Boneka", "placeholder": "Ketik: doll...", "answers": ["doll", "a doll"]}, {"icon": "book", "clue": "Buku", "placeholder": "Ketik: book...", "answers": ["book", "a book"]}, {"icon": "bag", "clue": "Tas", "placeholder": "Ketik: bag...", "answers": ["bag", "a bag"]}, {"icon": "toy_car", "clue": "Mobil mainan", "placeholder": "Ketik: toy car...", "answers": ["toy car", "a toy car"]}, {"icon": "eraser", "clue": "Penghapus", "placeholder": "Ketik: eraser...", "answers": ["eraser", "an eraser"]}]}, "mc": [{"q": "In Show and Tell, what does 'Show' mean?", "options": ["Ucapkan terima kasih", "Tunjukkan / angkat bendamu", "Duduk kembali", "Menyapa teman"], "answer": 1}, {"q": "Arrange the words into a correct sentence: my / This / ball / is", "options": ["My ball this is.", "This is my ball.", "Is this ball my.", "Ball is my this."], "answer": 1}, {"q": "What is the Indonesian meaning of 'Stand up'?", "options": ["Duduk", "Dengarkan", "Berdiri", "Ucapkan"], "answer": 2}], "essay": [{"q": "Arrange the words: my / This / ball / is -> _______", "answers": ["this is my ball"], "hint": "This is my ball"}, {"q": "Translate into English: 'Aku suka itu.'", "answers": ["i like it"], "hint": "I like it"}]}, "places": {"title": "🏥 Places Around Us", "subtitle": "Tempat umum + preposisi + isian samping + PG + Essay", "category": "affan", "material": {"summary": "• Grammar 1: This is (dekat) / That is (jauh). Gunakan 'an' sebelum bunyi vokal: an airport.\n• Grammar 2: There is (1 tempat) vs There are (lebih dari 1).\n• Prepositions: In, On, At, Near, Next to (di sebelah), Behind (di belakang), In front of (di depan), Between (di antara).", "vocab": ["School = Sekolah | Hospital = Rumah sakit | Library = Perpustakaan | Park = Taman", "Market = Pasar | Bakery = Toko roti | Airport = Bandara | Mosque = Masjid | Cinema = Bioskop"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar tempat di sebelah kiri, lalu ketik nama bahasa Inggrisnya di sampingnya!", "word_bank": ["school", "hospital", "library", "park", "market", "airport"], "items": [{"icon": "school", "clue": "Sekolah", "placeholder": "Ketik: school...", "answers": ["school", "a school"]}, {"icon": "hospital", "clue": "Rumah sakit", "placeholder": "Ketik: hospital...", "answers": ["hospital", "a hospital"]}, {"icon": "library", "clue": "Perpustakaan", "placeholder": "Ketik: library...", "answers": ["library", "a library"]}, {"icon": "park", "clue": "Taman bermain", "placeholder": "Ketik: park...", "answers": ["park", "a park"]}, {"icon": "market", "clue": "Pasar", "placeholder": "Ketik: market...", "answers": ["market", "a market"]}, {"icon": "airport", "clue": "Bandara", "placeholder": "Ketik: airport...", "answers": ["airport", "an airport"]}]}, "mc": [{"q": "Where do we go to see a doctor when we are sick?", "options": ["Library", "Hospital", "Bakery", "Bank"], "answer": 1}, {"q": "Choose the correct article: 'This is _______ airport.'", "options": ["a", "an", "are", "two"], "answer": 1}, {"q": "Choose the correct pattern: '_______ two shops.'", "options": ["There is", "There are", "This is", "That is"], "answer": 1}, {"q": "What is the Indonesian meaning of 'Between'?", "options": ["Di belakang", "Di depan", "Di sebelah", "Di antara"], "answer": 3}], "essay": [{"q": "What is the English preposition for 'Di sebelah'?", "answers": ["next to"], "hint": "Next to"}, {"q": "Translate into English: 'Perpustakaan itu berada di belakang sekolah.'", "answers": ["the library is behind the school", "library is behind the school"], "hint": "The library is behind the school"}]}, "fruits": {"title": "🍎 Fruits & Veggies", "subtitle": "Buah & sayur + isian samping + PG + Essay", "category": "extra", "material": {"summary": "Fruits and vegetables give us vitamins to stay healthy and strong.", "vocab": ["Apple = Apel | Banana = Pisang | Strawberry = Stroberi | Watermelon = Semangka", "Carrot = Wortel | Tomato = Tomat | Broccoli = Brokoli | Corn = Jagung"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar buah/sayur di kiri, lalu ketik bahasa Inggrisnya di sampingnya!", "word_bank": ["apple", "banana", "strawberry", "watermelon", "carrot", "broccoli"], "items": [{"icon": "apple", "clue": "Apel", "placeholder": "Ketik: apple...", "answers": ["apple", "an apple"]}, {"icon": "banana", "clue": "Pisang", "placeholder": "Ketik: banana...", "answers": ["banana", "a banana"]}, {"icon": "strawberry", "clue": "Stroberi", "placeholder": "Ketik: strawberry...", "answers": ["strawberry", "a strawberry"]}, {"icon": "watermelon", "clue": "Semangka", "placeholder": "Ketik: watermelon...", "answers": ["watermelon", "a watermelon"]}, {"icon": "carrot", "clue": "Wortel", "placeholder": "Ketik: carrot...", "answers": ["carrot", "a carrot"]}, {"icon": "broccoli", "clue": "Brokoli", "placeholder": "Ketik: broccoli...", "answers": ["broccoli"]}]}, "mc": [{"q": "Which of the following is a yellow fruit that monkeys love to eat?", "options": ["Apple", "Banana", "Carrot", "Potato"], "answer": 1}, {"q": "What is a crunchy orange vegetable often eaten by rabbits?", "options": ["Broccoli", "Carrot", "Tomato", "Lettuce"], "answer": 1}, {"q": "Which fruit is big, green on the outside, and red inside?", "options": ["Orange", "Mango", "Watermelon", "Pineapple"], "answer": 2}], "essay": [{"q": "What is the English translation for 'Sayur'?", "answers": ["vegetable", "vegetables"], "hint": "Vegetable"}, {"q": "What is the English word for 'Semangka'?", "answers": ["watermelon", "a watermelon"], "hint": "Watermelon"}]}, "colors": {"title": "🎨 Colors & Shapes", "subtitle": "Warna & bentuk + isian samping + PG + Essay", "category": "extra", "material": {"summary": "Colors and shapes help us describe how objects look around us.", "vocab": ["Red = Merah | Blue = Biru | Yellow = Kuning | Green = Hijau | Pink = Merah muda", "Circle = Lingkaran | Square = Persegi | Triangle = Segitiga | Star = Bintang"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar bentuk/warna di kiri, lalu ketik bahasa Inggrisnya di sampingnya!", "word_bank": ["circle", "square", "triangle", "star", "red", "blue"], "items": [{"icon": "circle", "clue": "Lingkaran", "placeholder": "Ketik: circle...", "answers": ["circle", "a circle"]}, {"icon": "square", "clue": "Persegi (4 sisi)", "placeholder": "Ketik: square...", "answers": ["square", "a square"]}, {"icon": "triangle", "clue": "Segitiga (3 sisi)", "placeholder": "Ketik: triangle...", "answers": ["triangle", "a triangle"]}, {"icon": "star", "clue": "Bintang", "placeholder": "Ketik: star...", "answers": ["star", "a star"]}, {"icon": "color_red", "clue": "Warna Merah", "placeholder": "Ketik: red...", "answers": ["red"]}, {"icon": "color_blue", "clue": "Warna Biru", "placeholder": "Ketik: blue...", "answers": ["blue"]}]}, "mc": [{"q": "If you mix red and white paint, what color do you get?", "options": ["Pink", "Brown", "Black", "Gray"], "answer": 0}, {"q": "How many sides does a triangle have?", "options": ["2", "3", "4", "5"], "answer": 1}, {"q": "If you mix blue and yellow, what color do you get?", "options": ["Green", "Purple", "Orange", "Red"], "answer": 0}], "essay": [{"q": "If you mix blue and yellow, what color do you get?", "answers": ["green"], "hint": "Green"}, {"q": "Which shape has 3 sides?", "answers": ["triangle", "a triangle"], "hint": "Triangle"}]}, "body": {"title": "👀 Body Parts & Family", "subtitle": "Anggota tubuh & keluarga + isian samping + PG + Essay", "category": "extra", "material": {"summary": "Body parts help us see, hear, smell, and move. Family members are people who care for us at home.", "vocab": ["Eyes = Mata | Ears = Telinga | Nose = Hidung | Mouth = Mulut | Hands = Tangan | Legs = Kaki", "Mother = Ibu | Father = Ayah | Grandfather = Kakek | Grandmother = Nenek | Aunt = Bibi | Cousin = Sepupu"]}, "picture_fill": {"mode": "item_list_with_side_inputs", "instruction": "Lihat gambar anggota tubuh di kiri, lalu ketik bahasa Inggrisnya di sampingnya!", "word_bank": ["eyes", "ears", "nose", "mouth", "hands", "legs"], "items": [{"icon": "eyes", "clue": "Mata (to see)", "placeholder": "Ketik: eyes...", "answers": ["eyes", "eye"]}, {"icon": "ears", "clue": "Telinga (to hear)", "placeholder": "Ketik: ears...", "answers": ["ears", "ear"]}, {"icon": "nose", "clue": "Hidung (to smell)", "placeholder": "Ketik: nose...", "answers": ["nose"]}, {"icon": "mouth", "clue": "Mulut (to eat/speak)", "placeholder": "Ketik: mouth...", "answers": ["mouth"]}, {"icon": "hands", "clue": "Tangan", "placeholder": "Ketik: hands...", "answers": ["hands", "hand"]}, {"icon": "legs", "clue": "Kaki", "placeholder": "Ketik: legs...", "answers": ["legs", "leg"]}]}, "mc": [{"q": "Which part of your body do you use to see the world?", "options": ["Ears", "Eyes", "Nose", "Mouth"], "answer": 1}, {"q": "Who is your mother's or father's father?", "options": ["Uncle", "Grandfather", "Brother", "Cousin"], "answer": 1}, {"q": "Your aunt's or uncle's child is your _______.", "options": ["cousin", "brother", "parent", "grandchild"], "answer": 0}], "essay": [{"q": "Which part of your face do you use to smell flowers?", "answers": ["nose", "my nose"], "hint": "Nose"}, {"q": "Who is your father's or mother's sister?", "answers": ["aunt", "my aunt"], "hint": "Aunt"}]}};
+
+    var iconMap = {
+        num_1: "1", num_2: "2", num_3: "3", num_4: "4", num_5: "5", num_6: "6", num_7: "7", num_8: "8", num_9: "9", num_10: "10", num_11: "11", num_12: "12", num_13: "13", num_14: "14", num_15: "15", num_16: "16", num_17: "17", num_18: "18", num_19: "19", num_20: "20", bread: "🍞", rice: "🍚", egg: "🍳", milk: "🥛", pizza: "🍕", cake: "🍰",
+        cal_mon: "1️⃣", cal_wed: "3️⃣", cal_sun: "☀️", cal_jan: "🎆", cal_feb: "❤️", cal_dec: "🎄",
+        cat: "🐱", dog: "🐶", bird: "🐦", fish: "🐟", rabbit: "🐰", elephant: "🐘",
+        car: "🚗", bus: "🚌", bicycle: "🚲", train: "🚆", boat: "⛵", airplane: "✈️",
+        wake_up: "⏰", brush_teeth: "🪥", bath: "🛁", breakfast: "🥣", school: "🏫", sleep: "🛌",
+        tshirt: "👕", trousers: "👖", dress: "👗", jacket: "🧥", hat: "🧢", shoes: "👟",
+        ball: "⚽", doll: "🧸", book: "📖", bag: "🎒", toy_car: "🏎️", robot: "🤖", teddy: "🧸", eraser: "🧽",
+        hospital: "🏥", library: "📚", park: "🏞️", market: "🏪", airport: "🛫",
+        apple: "🍎", banana: "🍌", strawberry: "🍓", watermelon: "🍉", carrot: "🥕", broccoli: "🥦",
+        circle: "⚪", square: "🟦", triangle: "🔺", star: "⭐", color_red: "🟥", color_blue: "🔵", color_yellow: "🟨",
+        eyes: "👀", ears: "👂", nose: "👃", mouth: "👄", hands: "👐", legs: "🦵"
+    };
+
+    var currentTopic = "";
+    var pfCorrectCount = 0;
+    var mcIndex = 0;
+    var essayIndex = 0;
+    var mcCorrectCount = 0;
+    var essayCorrectCount = 0;
+    var isAnswering = false;
+
+    function buildMenu() {
+        var affanGrid = document.getElementById("affan-grid");
+        var extraGrid = document.getElementById("extra-grid");
+        affanGrid.innerHTML = "";
+        extraGrid.innerHTML = "";
+
+        for (var key in topicsData) {
+            if (!topicsData.hasOwnProperty(key)) continue;
+            var t = topicsData[key];
+            if (t.category === "puzzle") continue;
+
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "topic-card-btn " + (t.category === "affan" ? "affan-card" : "");
+            btn.setAttribute("data-action", "select-topic");
+            btn.setAttribute("data-topic", key);
+            btn.innerHTML = '<div class="topic-card-title">' + t.title + '</div><div class="topic-card-sub">' + t.subtitle + '</div>';
+
+            if (t.category === "affan") {
+                affanGrid.appendChild(btn);
+            } else {
+                extraGrid.appendChild(btn);
+            }
+        }
+    }
+
+    function hideAllScreens() {
+        document.getElementById("menu-screen").className = "hidden";
+        document.getElementById("material-screen").className = "hidden";
+        document.getElementById("pic-fill-screen").className = "hidden";
+        document.getElementById("mc-screen").className = "hidden";
+        document.getElementById("essay-screen").className = "hidden";
+        document.getElementById("result-screen").className = "hidden";
+    }
+
+    function normalizeText(str) {
+        return str.toLowerCase().replace(/[.?!,'"]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function showMaterial(topicKey) {
+        currentTopic = topicKey;
+        pfCorrectCount = 0;
+        mcIndex = 0;
+        essayIndex = 0;
+        mcCorrectCount = 0;
+        essayCorrectCount = 0;
+        isAnswering = false;
+
+        var data = topicsData[topicKey];
+        hideAllScreens();
+        document.getElementById("material-screen").className = "";
+
+        document.getElementById("mat-title").innerText = data.title;
+        document.getElementById("mat-summary").innerText = data.material.summary;
+
+        var vocabUl = document.getElementById("mat-vocab");
+        vocabUl.innerHTML = "";
+        for (var i = 0; i < data.material.vocab.length; i++) {
+            var li = document.createElement("li");
+            li.innerText = data.material.vocab[i];
+            vocabUl.appendChild(li);
+        }
+    }
+
+    function startPicFill() {
+        pfCorrectCount = 0;
+        hideAllScreens();
+        document.getElementById("pic-fill-screen").className = "";
+
+        var data = topicsData[currentTopic];
+        var pf = data.picture_fill;
+
+        document.getElementById("pf-topic-title").innerText = data.title;
+        document.getElementById("pf-instruction").innerText = pf.instruction;
+        document.getElementById("pf-feedback").innerText = "";
+        document.getElementById("pf-check-btn").className = "primary-btn green-btn";
+        document.getElementById("pf-next-btn").className = "primary-btn hidden";
+
+        var wbEl = document.getElementById("pf-word-bank");
+        wbEl.innerHTML = "";
+        for (var w = 0; w < pf.word_bank.length; w++) {
+            var chip = document.createElement("span");
+            chip.className = "wb-chip";
+            chip.innerText = pf.word_bank[w];
+            wbEl.appendChild(chip);
+        }
+
+        var ws = document.getElementById("pf-workspace");
+        ws.innerHTML = "";
+
+        if (pf.mode === "scene_with_side_inputs") {
+            var split = document.createElement("div");
+            split.className = "scene-split-layout";
+
+            var leftDiv = document.createElement("div");
+            leftDiv.className = "scene-left";
+            leftDiv.innerHTML = document.getElementById("birthday-svg-tpl").innerHTML;
+
+            var rightDiv = document.createElement("div");
+            rightDiv.className = "scene-right";
+
+            for (var i = 0; i < pf.items.length; i++) {
+                var item = pf.items[i];
+                var row = document.createElement("div");
+                row.className = "side-input-row";
+                row.id = "pf-row-" + i;
+                row.innerHTML =
+                    '<div class="side-label-badge">' + item.label + '</div>' +
+                    '<div class="side-field-wrap">' +
+                        '<input type="text" class="side-text-input" id="pf-input-' + i + '" placeholder="' + item.placeholder + '" autocomplete="off">' +
+                        '<div class="side-ans-note" id="pf-note-' + i + '"></div>' +
+                    '</div>';
+                rightDiv.appendChild(row);
+            }
+
+            split.appendChild(leftDiv);
+            split.appendChild(rightDiv);
+            ws.appendChild(split);
+        } else {
+            var listDiv = document.createElement("div");
+            listDiv.style.marginBottom = "12px";
+            for (var j = 0; j < pf.items.length; j++) {
+                var it = pf.items[j];
+                var emoji = iconMap[it.icon] || "🖼️";
+                var r = document.createElement("div");
+                r.className = "side-input-row";
+                r.id = "pf-row-" + j;
+                r.innerHTML =
+                    '<div class="side-pic-box">' + emoji + '</div>' +
+                    '<div class="side-field-wrap">' +
+                        '<div class="side-clue">' + it.clue + '</div>' +
+                        '<input type="text" class="side-text-input" id="pf-input-' + j + '" placeholder="' + it.placeholder + '" autocomplete="off">' +
+                        '<div class="side-ans-note" id="pf-note-' + j + '"></div>' +
+                    '</div>';
+                listDiv.appendChild(r);
+            }
+            ws.appendChild(listDiv);
+        }
+    }
+
+    function checkPicFill() {
+        var pf = topicsData[currentTopic].picture_fill;
+        var correct = 0;
+
+        for (var i = 0; i < pf.items.length; i++) {
+            var inp = document.getElementById("pf-input-" + i);
+            var row = document.getElementById("pf-row-" + i);
+            var note = document.getElementById("pf-note-" + i);
+            var val = normalizeText(inp.value);
+
+            inp.disabled = true;
+            var matched = false;
+            for (var a = 0; a < pf.items[i].answers.length; a++) {
+                if (val === normalizeText(pf.items[i].answers[a])) {
+                    matched = true;
+                    break;
+                }
+            }
+
+            if (matched) {
+                correct++;
+                row.className = "side-input-row row-correct";
+                note.innerText = "✅ Benar!";
+                note.style.color = "#218c74";
+            } else {
+                row.className = "side-input-row row-wrong";
+                note.innerText = "❌ Jawaban: " + pf.items[i].answers[0];
+                note.style.color = "#c0392b";
+            }
+        }
+
+        pfCorrectCount = correct;
+        var fb = document.getElementById("pf-feedback");
+        fb.innerText = "Kamu benar " + correct + " dari " + pf.items.length + " gambar!";
+        fb.style.color = "#2d3436";
+
+        document.getElementById("pf-check-btn").className = "primary-btn green-btn hidden";
+        document.getElementById("pf-next-btn").className = "primary-btn";
+    }
+
+    function startMC() {
+        mcIndex = 0;
+        hideAllScreens();
+        document.getElementById("mc-screen").className = "";
+        var data = topicsData[currentTopic];
+        document.getElementById("mc-topic-title").innerText = data.title;
+
+        var miniScene = document.getElementById("mc-mini-scene");
+        if (currentTopic === "birthday_puzzle") {
+            miniScene.innerHTML = document.getElementById("birthday-svg-tpl").innerHTML;
+            miniScene.style.marginBottom = "12px";
+        } else {
+            miniScene.innerHTML = "";
+        }
+
+        loadMCQuestion();
+    }
+
+    function loadMCQuestion() {
+        isAnswering = false;
+        var mcList = topicsData[currentTopic].mc;
+        var qObj = mcList[mcIndex];
+
+        document.getElementById("mc-progress").innerText = "PG: " + (mcIndex + 1) + " / " + mcList.length;
+        document.getElementById("mc-question").innerText = qObj.q;
+        document.getElementById("mc-feedback").innerText = "";
+
+        var optionsContainer = document.getElementById("mc-options");
+        optionsContainer.innerHTML = "";
+
+        for (var i = 0; i < qObj.options.length; i++) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.setAttribute("data-action", "answer-mc");
+            btn.setAttribute("data-index", i);
+            btn.innerText = qObj.options[i];
+            optionsContainer.appendChild(btn);
+        }
+    }
+
+    function checkMCAnswer(selectedBtn, selectedIndex) {
+        if (isAnswering) return;
+        isAnswering = true;
+
+        var mcList = topicsData[currentTopic].mc;
+        var qObj = mcList[mcIndex];
+        var allBtns = document.querySelectorAll(".option-btn");
+        var feedback = document.getElementById("mc-feedback");
+
+        if (selectedIndex === qObj.answer) {
+            selectedBtn.className = "option-btn correct";
+            feedback.innerText = "Awesome! Benar! 🌟";
+            feedback.style.color = "#2ed573";
+            mcCorrectCount++;
+        } else {
+            selectedBtn.className = "option-btn wrong";
+            allBtns[qObj.answer].className = "option-btn correct";
+            feedback.innerText = "Kurang tepat! Jawaban benar: " + qObj.options[qObj.answer];
+            feedback.style.color = "#ff4757";
+        }
+
+        setTimeout(function() {
+            mcIndex++;
+            if (mcIndex < mcList.length) {
+                loadMCQuestion();
+            } else {
+                startEssay();
+            }
+        }, 1250);
+    }
+
+    function startEssay() {
+        essayIndex = 0;
+        hideAllScreens();
+        document.getElementById("essay-screen").className = "";
+        var data = topicsData[currentTopic];
+        document.getElementById("essay-topic-title").innerText = data.title;
+
+        var miniScene = document.getElementById("essay-mini-scene");
+        if (currentTopic === "birthday_puzzle") {
+            miniScene.innerHTML = document.getElementById("birthday-svg-tpl").innerHTML;
+            miniScene.style.marginBottom = "12px";
+        } else {
+            miniScene.innerHTML = "";
+        }
+
+        loadEssayQuestion();
+    }
+
+    function loadEssayQuestion() {
+        isAnswering = false;
+        var essayList = topicsData[currentTopic].essay;
+        var eObj = essayList[essayIndex];
+
+        document.getElementById("essay-progress").innerText = "Essay: " + (essayIndex + 1) + " / " + essayList.length;
+        document.getElementById("essay-question").innerText = eObj.q;
+        document.getElementById("essay-hint").innerText = "💡 Petunjuk: " + eObj.hint;
+        document.getElementById("essay-feedback").innerText = "";
+
+        var inputEl = document.getElementById("essay-input");
+        inputEl.value = "";
+        inputEl.disabled = false;
+        document.getElementById("essay-submit-btn").disabled = false;
+        inputEl.focus();
+    }
+
+    function checkEssayAnswer() {
+        if (isAnswering) return;
+        var inputEl = document.getElementById("essay-input");
+        var userRaw = inputEl.value;
+        var feedback = document.getElementById("essay-feedback");
+
+        if (userRaw.trim() === "") {
+            feedback.innerText = "Ketik jawabanmu dulu ya! ✍️";
+            feedback.style.color = "#ff9f43";
+            return;
+        }
+
+        isAnswering = true;
+        inputEl.disabled = true;
+        document.getElementById("essay-submit-btn").disabled = true;
+
+        var essayList = topicsData[currentTopic].essay;
+        var eObj = essayList[essayIndex];
+        var cleanedUser = normalizeText(userRaw);
+
+        var isCorrect = false;
+        for (var i = 0; i < eObj.answers.length; i++) {
+            if (cleanedUser === normalizeText(eObj.answers[i])) {
+                isCorrect = true;
+                break;
+            }
+        }
+
+        if (isCorrect) {
+            feedback.innerText = "Hebat! Jawaban Essay Benar! 🌟";
+            feedback.style.color = "#2ed573";
+            essayCorrectCount++;
+        } else {
+            feedback.innerText = "Belum tepat! Jawaban benar: " + eObj.answers[0];
+            feedback.style.color = "#ff4757";
+        }
+
+        setTimeout(function() {
+            essayIndex++;
+            if (essayIndex < essayList.length) {
+                loadEssayQuestion();
+            } else {
+                showResult();
+            }
+        }, 1800);
+    }
+
+    function showResult() {
+        hideAllScreens();
+        document.getElementById("result-screen").className = "";
+
+        var data = topicsData[currentTopic];
+        var totalPf = data.picture_fill.items.length;
+        var totalMc = data.mc.length;
+        var totalEssay = data.essay.length;
+
+        var pfPoints = Math.round((pfCorrectCount / totalPf) * 30);
+        var mcPoints = Math.round((mcCorrectCount / totalMc) * 40);
+        var essayPoints = Math.round((essayCorrectCount / totalEssay) * 30);
+        var totalScore = pfPoints + mcPoints + essayPoints;
+
+        document.getElementById("result-topic").innerText = "Materi: " + data.title;
+        document.getElementById("final-score").innerText = totalScore;
+        document.getElementById("score-breakdown").innerHTML =
+            "Gambar & Isian: <b>" + pfCorrectCount + " / " + totalPf + "</b> (" + pfPoints + " poin)<br>" +
+            "Pilihan Ganda: <b>" + mcCorrectCount + " / " + totalMc + "</b> (" + mcPoints + " poin)<br>" +
+            "Essay: <b>" + essayCorrectCount + " / " + totalEssay + "</b> (" + essayPoints + " poin)";
+
+        var msg = document.getElementById("result-message");
+        if (totalScore === 100) {
+            msg.innerText = "Nilai Sempurna 100! Affan luar biasa! 🏆";
+        } else if (totalScore >= 70) {
+            msg.innerText = "Bagus sekali! Terus berlatih ya! 👏";
+        } else {
+            msg.innerText = "Semangat! Baca lagi materinya dan coba lagi ya! ⭐";
+        }
+    }
+
+    function goHome() {
+        hideAllScreens();
+        document.getElementById("menu-screen").className = "";
+    }
+
+    document.getElementById("app-root").addEventListener("click", function(e) {
+        var target = e.target.closest("button");
+        if (!target) return;
+
+        var action = target.getAttribute("data-action");
+        if (action === "select-topic") {
+            showMaterial(target.getAttribute("data-topic"));
+        } else if (action === "start-pic-fill") {
+            startPicFill();
+        } else if (action === "check-pic-fill") {
+            checkPicFill();
+        } else if (action === "start-mc") {
+            startMC();
+        } else if (action === "answer-mc") {
+            checkMCAnswer(target, parseInt(target.getAttribute("data-index"), 10));
+        } else if (action === "submit-essay") {
+            checkEssayAnswer();
+        } else if (action === "home") {
+            goHome();
+        }
+    });
+
+    document.getElementById("essay-input").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            checkEssayAnswer();
+        }
+    });
+
+    buildMenu();
+</script>
+
+</body>
+</html>
